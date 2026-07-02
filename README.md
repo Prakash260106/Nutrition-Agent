@@ -209,9 +209,27 @@ docker run -p 5000:5000 --env-file .env nutribot
 
 ---
 
+## 🚀 Push to GitHub
+
+```bash
+# 1. Create a NEW empty repo on github.com (do NOT tick "Add README")
+#    Copy the repo URL, e.g. https://github.com/your-username/nutribot.git
+
+# 2. Add the remote and push (run in this folder)
+git remote add origin https://github.com/your-username/nutribot.git
+git branch -M main
+git push -u origin main
+```
+
+> ✅ `.env` is already in `.gitignore` and has **never been committed** — your API keys are safe.
+> Every future `git push` will also skip `.env` automatically.
+
+---
+
 ## 🔒 Security Notes
 
-- **Never commit `.env`** — add it to `.gitignore` immediately
+- **`.env` is git-ignored** — it will never be pushed to GitHub
+- **`.env.example`** is committed with empty placeholder values — safe to share
 - Use a strong, random `FLASK_SECRET_KEY` (minimum 32 characters)
 - Set `FLASK_DEBUG=False` in production
 - For production, consider moving API keys to IBM Secrets Manager or a vault
